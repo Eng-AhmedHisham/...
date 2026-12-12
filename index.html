@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلمة وداع وامتنان | د. مروة رشدي</title>
+    
+    <!-- الخطوط العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        plum: {
+                            950: '#160814',
+                            900: '#270F23',
+                            800: '#3D1837',
+                            700: '#57234E'
+                        },
+                        rosegold: {
+                            100: '#FDF5F2',
+                            200: '#F9E4DC',
+                            300: '#F0C4B4',
+                            400: '#DF9B84',
+                            500: '#C4775E',
+                            600: '#9A543E'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        ruqaa: ['Aref Ruqaa', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- مكتبات المؤثرات الصوتية والاحتفال -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #270F23;
+            overflow-x: hidden;
+        }
+
+        /* خلفية دافئة ناعمة */
+        .farewell-pattern {
+            background-image: radial-gradient(rgba(223, 155, 132, 0.11) 1.5px, transparent 1.5px);
+            background-size: 34px 34px;
+        }
+
+        /* ورق الشهادة */
+        .farewell-paper {
+            background: linear-gradient(150deg, #FFFDFC 0%, #FDF6F2 55%, #F8ECE6 100%);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(223, 155, 132, 0.45);
+            position: relative;
+        }
+
+        /* إطار ناعم بطابع إنساني راقٍ */
+        .rosegold-keepsake-frame {
+            border: 2px solid #C4775E;
+            border-radius: 28px;
+            box-shadow: inset 0 0 0 5px #FFFDFC, inset 0 0 0 6.5px rgba(87, 35, 78, 0.45);
+        }
+
+        /* ختم الود والامتنان */
+        .rosegold-seal {
+            background: radial-gradient(circle at 30% 30%, #FDF5F2, #DF9B84 55%, #9A543E 100%);
+            box-shadow: 0 10px 24px rgba(154, 84, 62, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.75);
+        }
+
+        @keyframes softWave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .soft-wave {
+            animation: softWave 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 farewell-pattern min-h-screen flex flex-col selection:bg-rosegold-300 selection:text-plum-950">
+
+    <!-- ==================== 1. بوابة الوداع والامتنان ==================== -->
+    <div id="riddle-overlay" class="fixed inset-0 z-50 bg-plum-950/95 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-700">
+        <div class="max-w-xl w-full bg-gradient-to-b from-plum-900 to-plum-950 border-2 border-rosegold-400/50 rounded-3xl p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full rosegold-seal flex items-center justify-center soft-wave">
+                <svg class="w-10 h-10 text-plum-950" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-rosegold-400/15 border border-rosegold-400/35 text-rosegold-300 text-xs sm:text-sm font-semibold mb-3">
+                ذكرى وامتنان • مبادئ إدارة الأعمال
+            </span>
+
+            <h1 class="font-amiri text-2xl sm:text-3xl font-bold text-white mb-4">
+                قبل ما نفتح رسالة الوداع
+            </h1>
+
+            <p class="font-amiri text-lg sm:text-xl text-rosegold-100/95 leading-relaxed mb-6 bg-plum-800/70 p-4 sm:p-5 rounded-2xl border border-rosegold-400/25">
+                "أثرٌ يبقى في القلوب حتى بعد تغيّر المكان، وكلمة طيبة تزرع الطمأنينة وتصنع فرقاً حقيقياً في حياة من حولها.. فما هو؟"
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <button onclick="checkRiddle(false, this)" class="p-3.5 rounded-xl bg-plum-800 hover:bg-plum-700 border border-rosegold-400/30 text-white font-semibold transition-all duration-200 active:scale-95">
+                    📑 لائحة قديمة
+                </button>
+                <button onclick="checkRiddle(true, this)" class="p-3.5 rounded-xl bg-plum-800 hover:bg-rosegold-500/25 border border-rosegold-400/60 text-rosegold-200 font-bold transition-all duration-200 active:scale-95">
+                    🌷 الأثر الصادق
+                </button>
+                <button onclick="checkRiddle(false, this)" class="p-3.5 rounded-xl bg-plum-800 hover:bg-plum-700 border border-rosegold-400/30 text-white font-semibold transition-all duration-200 active:scale-95">
+                    🕰️ مرور الوقت
+                </button>
+            </div>
+
+            <p id="riddle-feedback" class="h-6 text-sm font-semibold text-rosegold-300 transition-opacity duration-300"></p>
+
+            <button onclick="openCertificateDirectly()" class="mt-3 text-xs text-slate-400 hover:text-rosegold-300 underline transition">
+                تخطي وفتح الرسالة مباشرة
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. المحتوى الرئيسي ==================== -->
+    <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12 transition-opacity duration-700">
+        
+        <!-- بطاقة الشهادة والوداع -->
+        <section id="certificate-card" class="farewell-paper rounded-3xl p-3 sm:p-6 md:p-8 mx-auto w-full">
+            <div class="rosegold-keepsake-frame p-5 sm:p-8 md:p-12 relative overflow-hidden">
+                
+                <!-- علامة مائية ناعمة -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
+                    <svg class="w-80 h-80 text-plum-900" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <!-- ترويسة المعهد -->
+                <div class="text-center mb-5 sm:mb-7 relative z-10">
+                    <span class="inline-block px-4 py-1 rounded-full bg-rosegold-200/70 text-plum-800 text-xs font-bold mb-2">
+                        ذكرى لا تُنسى • تقدير ومحبة
+                    </span>
+                    <h2 id="field-institute" class="text-plum-900 font-bold text-base sm:text-xl md:text-2xl">
+                        المعهد العالي للحاسبات ونظم المعلومات الإدارية
+                    </h2>
+                    <p id="field-department" class="text-rosegold-600 font-semibold text-xs sm:text-sm md:text-base mt-1">
+                        مادة مبادئ إدارة الأعمال • طلابك الذين سيفتقدون وجودك
+                    </p>
+                </div>
+
+                <!-- عنوان البطاقة -->
+                <div class="text-center my-5 sm:my-7 relative z-10">
+                    <h1 class="font-ruqaa text-3xl sm:text-5xl md:text-6xl text-plum-900">
+                        شكر وامتنان ووداع
+                    </h1>
+                    <div class="flex items-center justify-center gap-3 mt-3">
+                        <span class="h-[2px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-rosegold-500"></span>
+                        <span class="text-rosegold-500 text-base">♡</span>
+                        <span class="h-[2px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-rosegold-500"></span>
+                    </div>
+                </div>
+
+                <!-- نص الإهداء واسم الدكتورة -->
+                <div class="text-center space-y-4 sm:space-y-5 my-6 sm:my-8 relative z-10 max-w-3xl mx-auto">
+                    <p class="font-amiri text-lg sm:text-2xl text-slate-700">
+                        بقلوب مليئة بالامتنان والمحبة، نكتب هذه الكلمات إلى
+                    </p>
+
+                    <div class="py-2 px-6 inline-block rounded-2xl bg-rosegold-100 border border-rosegold-400/70">
+                        <h3 id="field-doctor" class="font-amiri font-bold text-2xl sm:text-4xl md:text-5xl text-plum-900 select-none">
+                            الأستاذة الدكتورة / مروة رشدي
+                        </h3>
+                    </div>
+
+                    <p id="field-subject" class="text-plum-700 font-bold text-sm sm:text-lg">
+                        أستاذة مادة مبادئ إدارة الأعمال
+                    </p>
+
+                    <p id="field-body" class="font-amiri text-lg sm:text-2xl text-slate-800 leading-loose sm:leading-loose pt-2">
+                        مع لحظة رحيلكم عن المعهد، يقف الكلام عاجزاً عن وصف ما تركتموه فينا؛ فقد كنتم لنا سنداً ومعلماً وإنسانة قريبة من القلب قبل أن تكون أستاذة للمادة. علّمتمونا كيف نرتّب أفكارنا وأولوياتنا بهدوء، وبقي دفء حضوركم وصدق اهتمامكم علامةً فارقة لن ننساها أبداً.
+                    </p>
+                </div>
+
+                <!-- التذييل -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-6 pt-6 sm:pt-8 mt-6 border-t border-rosegold-400/35 relative z-10 text-center">
+                    <div class="space-y-1.5 order-3 sm:order-1">
+                        <p class="text-xs text-slate-500 font-semibold">ذكرى التقدير</p>
+                        <p id="field-date" class="font-amiri font-bold text-base sm:text-lg text-plum-900">
+                            العام الجامعي 2026 / 2027 م
+                        </p>
+                    </div>
+
+                    <!-- الختم الدائري الناعم -->
+                    <div class="flex justify-center order-1 sm:order-2">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full rosegold-seal p-1.5 flex items-center justify-center">
+                            <div class="w-full h-full rounded-full border-2 border-dashed border-plum-950/60 flex flex-col items-center justify-center text-plum-950 p-1">
+                                <span class="text-[10px] font-extrabold">محبة ووفاء</span>
+                                <span class="font-ruqaa text-base sm:text-lg font-bold leading-tight my-0.5">أثر باقٍ</span>
+                                <span class="text-[9px] font-bold">إدارة الأعمال</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 order-2 sm:order-3">
+                        <p class="text-xs text-slate-500 font-semibold">من قلوب</p>
+                        <p id="field-sender" class="font-ruqaa text-xl sm:text-2xl text-plum-900 leading-relaxed">
+                            م / أحمد هشام عمر<br>م / عبدالله ناصر محمد
+                        </p>
+                        <div class="w-32 h-[1.5px] bg-rosegold-500/70 mx-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- رسالة إنسانية حساسة من القلب -->
+        <section id="thank-you-section" class="bg-plum-900/95 border border-rosegold-400/35 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="max-w-3xl mx-auto text-center space-y-5">
+                <span class="inline-block px-4 py-1 rounded-full bg-rosegold-400/15 text-rosegold-300 text-xs sm:text-sm font-semibold border border-rosegold-400/35">
+                    رسالة من القلب قبل الرحيل
+                </span>
+                <h3 class="font-amiri text-2xl sm:text-4xl font-bold text-white">
+                    هتوحشنا بجد.. ووجودك كان حاجة مختلفة
+                </h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-rosegold-400 to-transparent mx-auto"></div>
+                <p id="field-letter" class="font-amiri text-lg sm:text-2xl text-rosegold-100/95 leading-loose">
+                    بصراحة يا دكتورة، إحنا مش بنودّع أستاذة بتشرح مبادئ إدارة الأعمال وبس، إحنا بنودّع إنسانة كانت بتسمعنا، وتطوّل بالها علينا، وتخلّينا نحس إننا مش مجرد أرقام أو أسماء في كشف. المكان من غير حضرتك هيكون له وحشة كبيرة، وهنفضل فاكرين كل كلمة نصيحة وكل تشجيع خلّانا نكمل وإحنا مطمنين. ربنا يكتب لحضرتك الخير فين ما تروحي، ويجعل كل خطوة جاية أحلى وأسهل، ويفرح قلبك دايماً زي ما كنتي بتفرحينا.
+                </p>
+            </div>
+        </section>
+
+        <!-- بطاقة كلمات ومعانٍ إدارية وإنسانية -->
+        <section id="farewell-wisdom-section" class="bg-gradient-to-r from-plum-900 via-plum-800 to-plum-900 border border-rosegold-400/35 rounded-2xl p-6 sm:p-8 text-center shadow-xl">
+            <div class="flex items-center justify-center gap-2 text-rosegold-400 text-sm font-bold mb-3">
+                <span>🌷</span>
+                <span>كلمات عن الأثر والقيادة</span>
+            </div>
+            <blockquote id="farewell-quote-text" class="font-amiri text-xl sm:text-3xl text-white font-bold my-3 transition-all duration-300">
+                "أعظمُ قيادةٍ هي التي تتركُ في نفسِ كلِّ إنسانٍ أثراً جميلاً لا يزولُ بابتعادِ المسافات."
+            </blockquote>
+            <p id="farewell-quote-sub" class="text-rosegold-300/85 text-xs sm:text-sm mb-5">
+                ذكرى وامتنان
+            </p>
+            <button onclick="nextFarewellQuote()" class="px-5 py-2 rounded-xl bg-rosegold-400/15 hover:bg-rosegold-400/25 border border-rosegold-400/45 text-rosegold-200 text-xs sm:text-sm font-semibold transition">
+                عرض كلمة أخرى ↻
+            </button>
+        </section>
+
+        <!-- ==================== 3. زر حفظ الشهادة في أسفل الصفحة ==================== -->
+        <div class="pt-2 pb-4 flex justify-center">
+            <button onclick="downloadCertificateImage()" class="bg-gradient-to-r from-rosegold-500 to-rosegold-400 hover:from-rosegold-400 hover:to-rosegold-300 text-plum-950 rounded-2xl px-7 py-3.5 text-sm sm:text-base font-bold transition flex items-center gap-2 shadow-xl active:scale-95 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>حفظ الشهادة صورة</span>
+            </button>
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-rosegold-200/50 text-xs border-t border-rosegold-400/15">
+        تم التصميم بكل محبة وامتنان • المعهد العالي للحاسبات ونظم المعلومات الإدارية
+    </footer>
+
+    <!-- إشعار عائم -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 bg-plum-900 text-rosegold-200 border border-rosegold-400 px-5 py-3 rounded-2xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 text-sm font-semibold">
+    </div>
+
+    <script>
+        const farewellQuotes = [
+            { text: '"أعظمُ قيادةٍ هي التي تتركُ في نفسِ كلِّ إنسانٍ أثراً جميلاً لا يزولُ بابتعادِ المسافات."', sub: 'ذكرى وامتنان' },
+            { text: '"الأماكنُ لا تتذكرُ إلا مَن مرّوا بها بصدقٍ، ومَن تركوا فيها روحاً طيبةً تُفتقد."', sub: 'كلمة وداع' },
+            { text: '"التخطيطُ الحسنُ يبدأُ من وضوحِ القلبِ قبلَ وضوحِ الهدف."', sub: 'من دروس إدارة الأعمال' },
+            { text: '"قد ينتهي لقاءُ المحاضرات، لكنّ أثرَ الكلمةِ الصادقةِ يمتدُّ مدى العمر."', sub: 'أثر لا يُنسى' },
+            { text: '"من يزرعُ الاحترامَ والودَّ يحصدُ دعواتٍ صادقةً ترافقهُ أينما ذهب."', sub: 'دعوة من القلب' }
+        ];
+
+        let currentQuoteIndex = 0;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        async function playRoyalChime() {
+            if (typeof Tone === 'undefined') return;
+            try {
+                await Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.06, decay: 0.45, sustain: 0.25, release: 1.6 }
+                }).toDestination();
+                synth.volume.value = -9;
+                const now = Tone.now();
+                synth.triggerAttackRelease('C5', '8n', now);
+                synth.triggerAttackRelease('G5', '8n', now + 0.16);
+                synth.triggerAttackRelease('A5', '8n', now + 0.32);
+                synth.triggerAttackRelease('E6', '2n', now + 0.48);
+            } catch (e) {
+                console.warn('Audio skipped:', e);
+            }
+        }
+
+        function checkRiddle(isCorrect, btn) {
+            const feedback = document.getElementById('riddle-feedback');
+            if (isCorrect) {
+                btn.classList.remove('bg-plum-800');
+                btn.classList.add('bg-rosegold-500', 'text-plum-950', 'scale-105');
+                if (feedback) feedback.innerText = '🌷 فعلاً.. الأثر الصادق هو اللي بيفضل.. بنفتح الرسالة دلوقتي';
+                playRoyalChime();
+                setTimeout(() => {
+                    openCertificateDirectly();
+                }, 900);
+            } else {
+                btn.classList.add('border-red-500', 'text-red-300');
+                if (feedback) feedback.innerText = '🌷 جرّب تاني.. فكّر في اللي بيفضل في القلب حتى لو المكان اتغيّر';
+            }
+        }
+
+        function openCertificateDirectly() {
+            const overlay = document.getElementById('riddle-overlay');
+            if (overlay) {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 700);
+            }
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#DF9B84', '#F9E4DC', '#FFFFFF', '#57234E']
+                });
+            }
+        }
+
+        function nextFarewellQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % farewellQuotes.length;
+            const q = farewellQuotes[currentQuoteIndex];
+            document.getElementById('farewell-quote-text').innerText = q.text;
+            document.getElementById('farewell-quote-sub').innerText = q.sub;
+        }
+
+        // دالة حفظ الشهادة كصورة عالية الجودة تقرأ النصوص مباشرة من الصفحة
+        async function downloadCertificateImage() {
+            showToast('⏳ جاري تجهيز وحفظ الشهادة بدقة عالية...');
+
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                // قراءة النصوص الموجودة في الصفحة مباشرة
+                const getTxt = (id) => (document.getElementById(id)?.innerText || '').trim();
+                const institute = getTxt('field-institute');
+                const department = getTxt('field-department');
+                const doctor = getTxt('field-doctor');
+                const subject = getTxt('field-subject');
+                const bodyText = getTxt('field-body');
+                const dateText = getTxt('field-date');
+                const senderLines = (document.getElementById('field-sender')?.innerText || '')
+                    .split('\n')
+                    .map(s => s.trim())
+                    .filter(Boolean);
+
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const W = 1600;
+                const H = 1130;
+                canvas.width = W;
+                canvas.height = H;
+
+                // خلفية الورق الملكي الدافئة
+                const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                bgGrad.addColorStop(0, '#FFFDFC');
+                bgGrad.addColorStop(0.5, '#FDF6F2');
+                bgGrad.addColorStop(1, '#F8ECE6');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // الإطار المزدوج
+                ctx.strokeStyle = '#C4775E';
+                ctx.lineWidth = 8;
+                ctx.strokeRect(36, 36, W - 72, H - 72);
+
+                ctx.strokeStyle = 'rgba(87, 35, 78, 0.45)';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(54, 54, W - 108, H - 108);
+
+                // زخارف الزوايا
+                const drawCorner = (x, y, dx, dy) => {
+                    ctx.fillStyle = '#C4775E';
+                    ctx.fillRect(x, y, dx * 65, dy * 7);
+                    ctx.fillRect(x, y, dx * 7, dy * 65);
+                };
+                drawCorner(54, 54, 1, 1);
+                drawCorner(W - 54, 54, -1, 1);
+                drawCorner(54, H - 54, 1, -1);
+                drawCorner(W - 54, H - 54, -1, -1);
+
+                ctx.textAlign = 'center';
+                ctx.direction = 'rtl';
+
+                // ترويسة المعهد
+                ctx.fillStyle = '#270F23';
+                ctx.font = 'bold 34px Cairo, sans-serif';
+                ctx.fillText(institute, W / 2, 145);
+
+                ctx.fillStyle = '#9A543E';
+                ctx.font = 'bold 24px Cairo, sans-serif';
+                ctx.fillText(department, W / 2, 190);
+
+                // عنوان البطاقة
+                ctx.fillStyle = '#270F23';
+                ctx.font = 'bold 80px "Aref Ruqaa", Amiri, serif';
+                ctx.fillText('شكر وامتنان ووداع', W / 2, 310);
+
+                // خط فاصل
+                ctx.strokeStyle = '#C4775E';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(W / 2 - 220, 345);
+                ctx.lineTo(W / 2 + 220, 345);
+                ctx.stroke();
+
+                // نص الإهداء واسم الدكتورة
+                ctx.fillStyle = '#334155';
+                ctx.font = '32px Amiri, serif';
+                ctx.fillText('بقلوب مليئة بالامتنان والمحبة، نكتب هذه الكلمات إلى', W / 2, 415);
+
+                ctx.fillStyle = '#270F23';
+                ctx.font = 'bold 54px Amiri, serif';
+                ctx.fillText(doctor, W / 2, 495);
+
+                ctx.strokeStyle = '#DF9B84';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(W / 2 - 330, 518);
+                ctx.lineTo(W / 2 + 330, 518);
+                ctx.stroke();
+
+                ctx.fillStyle = '#57234E';
+                ctx.font = 'bold 28px Cairo, sans-serif';
+                ctx.fillText(subject, W / 2, 565);
+
+                // نص الشهادة مع التفاف السطور تلقائياً
+                ctx.fillStyle = '#1E293B';
+                ctx.font = '30px Amiri, serif';
+                const words = bodyText.split(' ');
+                let line = '';
+                let y = 630;
+                const maxWidth = 1240;
+                const lineHeight = 46;
+
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line + words[n] + ' ';
+                    if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                        ctx.fillText(line.trim(), W / 2, y);
+                        line = words[n] + ' ';
+                        y += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                ctx.fillText(line.trim(), W / 2, y);
+
+                // التذييل والختم
+                const footerY = 945;
+
+                // الختم الدائري في المنتصف
+                const sealGrad = ctx.createRadialGradient(W / 2 - 20, footerY - 20, 10, W / 2, footerY, 72);
+                sealGrad.addColorStop(0, '#FDF5F2');
+                sealGrad.addColorStop(0.55, '#DF9B84');
+                sealGrad.addColorStop(1, '#9A543E');
+
+                ctx.beginPath();
+                ctx.arc(W / 2, footerY, 70, 0, Math.PI * 2);
+                ctx.fillStyle = sealGrad;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(W / 2, footerY, 60, 0, Math.PI * 2);
+                ctx.strokeStyle = '#160814';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#160814';
+                ctx.font = 'bold 16px Cairo, sans-serif';
+                ctx.fillText('محبة ووفاء', W / 2, footerY - 20);
+                ctx.font = 'bold 26px "Aref Ruqaa", serif';
+                ctx.fillText('أثر باقٍ', W / 2, footerY + 10);
+                ctx.font = 'bold 14px Cairo, sans-serif';
+                ctx.fillText('إدارة الأعمال', W / 2, footerY + 34);
+
+                // اليمين: ذكرى التقدير
+                ctx.fillStyle = '#64748B';
+                ctx.font = 'bold 18px Cairo, sans-serif';
+                ctx.fillText('ذكرى التقدير', W - 290, footerY - 22);
+                ctx.fillStyle = '#270F23';
+                ctx.font = 'bold 26px Amiri, serif';
+                ctx.fillText(dateText, W - 290, footerY + 15);
+
+                // اليسار: من قلوب (الأسماء سطر بسطر)
+                ctx.fillStyle = '#64748B';
+                ctx.font = 'bold 18px Cairo, sans-serif';
+                ctx.fillText('من قلوب', 290, footerY - 30);
+                ctx.fillStyle = '#270F23';
+                ctx.font = 'bold 30px "Aref Ruqaa", serif';
+                senderLines.forEach((sLine, idx) => {
+                    ctx.fillText(sLine, 290, footerY + 8 + (idx * 38));
+                });
+
+                // تصدير الصورة
+                const dataUrl = canvas.toDataURL('image/png');
+                const fileName = 'شهادة-تقدير-د-مروة-رشدي.png';
+
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showImagePreviewModal(dataUrl, fileName);
+                showToast('✅ تم تجهيز صورة الشهادة بنجاح!');
+            } catch (err) {
+                console.error(err);
+                showToast('⚠️ حدث خطأ أثناء تجهيز الصورة، جاري فتح الطباعة...');
+                window.print();
+            }
+        }
+
+        // نافذة معاينة الصورة لضمان الحفظ على الموبايل والمتصفحات المقيدة
+        function showImagePreviewModal(dataUrl, fileName) {
+            let modal = document.getElementById('image-preview-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'image-preview-modal';
+                modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(22,8,20,0.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;';
+                modal.innerHTML = `
+                    <div style="background:#270F23;border:2px solid #DF9B84;border-radius:24px;max-width:750px;width:100%;padding:20px;text-align:center;color:#FFF;font-family:Cairo,sans-serif;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(223,155,132,0.3);padding-bottom:12px;margin-bottom:12px;">
+                            <h4 style="color:#F9E4DC;font-weight:bold;margin:0;">صورة الشهادة جاهزة للحفظ</h4>
+                            <button onclick="document.getElementById('image-preview-modal').remove()" style="background:none;border:none;color:#DF9B84;font-size:26px;cursor:pointer;line-height:1;">&times;</button>
+                        </div>
+                        <p style="font-size:13px;color:#F9E4DC;margin-bottom:12px;">إذا لم يبدأ التحميل تلقائياً، اضغط مطولاً على الصورة واختر <b>"حفظ الصورة"</b></p>
+                        <div style="max-height:58vh;overflow:auto;border-radius:12px;background:#FFF;padding:6px;margin-bottom:16px;">
+                            <img id="preview-cert-img" src="" alt="الشهادة" style="width:100%;height:auto;border-radius:8px;display:block;" />
+                        </div>
+                        <div style="display:flex;justify-content:center;gap:12px;">
+                            <a id="manual-download-link" href="" download="" style="padding:10px 24px;border-radius:12px;background:#DF9B84;color:#160814;font-weight:bold;text-decoration:none;font-size:14px;">
+                                تحميل الصورة الآن ⬇
+                            </a>
+                            <button onclick="document.getElementById('image-preview-modal').remove()" style="padding:10px 20px;border-radius:12px;background:#3D1837;color:#FFF;border:1px solid #DF9B84;cursor:pointer;font-size:14px;">
+                                إغلاق
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            document.getElementById('preview-cert-img').src = dataUrl;
+            const dlLink = document.getElementById('manual-download-link');
+            dlLink.href = dataUrl;
+            dlLink.download = fileName;
+        }
+    </script>
+</body>
+</html>
